@@ -1,0 +1,53 @@
+  + git 再整理
+    + 初期化(directory)
+      $ git init
+    + cloneでローカルリポジトリにもってくる
+      $ git clone
+    + forkして自アカウント内にリモートポジトリにもってくる
+    + git commnad option stream 1
+    |----+------------------+----+----------------------+----+--------+----|
+    | WT | option           | ST | option               | LR | option | RR |
+    |----+------------------+----+----------------------+----+--------+----|
+    | => | add              | => | commit               | => | push   | => |
+    | <= | restore          | <= | restore --staged     | <= |        |    |
+    |    |                  |    |                      |    |        |    |
+    | <= |                  | <= |                      | <= | pull   | <= |
+    |    |                  |    |                      | <= | fetch  | <= |
+    | <= |                  | <= | merge                | <= |        |    |
+    | <= | rm               |    |                      |    |        |    |
+    |    | rm --cached      | => |                      |    |        |    |
+    | <= | mv A B           | => |                      |    |        |    |
+    |----+------------------+----+----------------------+----+--------+----|
+    | => | diff             | <= |                      |    |        |    |
+    |    |                  | => | diff --staged        | <= |        |    |
+    |    |                  |    | diff commit id A B   | <= |        | <= |
+    |    |                  |    | diff branch name A B | <= |        | <= |
+    |    |                  |    | diff --name-only     | <= |        | <= |
+    |    |                  |    | diff --name-status   | <= |        | <= |
+    | => | status           | <= |                      | <= |        | <= |
+    |    |                  |    | log                  | <= |        |    |
+    |    |                  |    | log branch name A    | <= |        | <= |
+    | => | ls-files -cdmokt | <= |                      | <= |        |    |
+    |----+------------------+----+----------------------+----+--------+----|
+    | *1 |                  | *2 |                      | *3 |        | *4 |
+    |----+------------------+----+----------------------+----+--------+----|
+      *1 WT(Working Tree/作業ディレクトリ)
+      *2 ST(STaging/Index)
+      *3 LR(Local Repository)
+      *4 RR(Remorte Repository)
+  + web で拾ったgit のファイルを見るエイリアス
+    $ git config --global alias.ls '!'"git ls-files -t|perl -pe 's/\/.*/\//'|uniq -c"
+    $ git config --global alias.ll '!'"git ls-files -cdmokt|perl -pe 's/\/.*/\//'|grep -v '/'"
+    $ git config --global alias.la "ls-files -cdmokt"
+
+    + ファイルの状態
+      -dmok : カレントディレクトリの全ファイル
+      -tが状態を表示する。状態は、
+      H : cached
+      S : skip-worktree
+      M : unmerged
+      R : removed/deleted
+      C : modified/changed
+      K : to be killed
+      ? : other
+
